@@ -1,3 +1,5 @@
+from os import environ
+
 SESSION_CONFIGS = [
     dict(
         name='network_control',
@@ -31,6 +33,7 @@ USE_POINTS = True
 
 INSTALLED_APPS = ['otree', 'network_control', 'network_cycle', 'network_star']
 
-SECRET_KEY = 'eoy'
-ADMIN_USERNAME = 'eoy'
-ADMIN_PASSWORD = 'eoy'
+# Secrets are read from environment variables; the fallbacks are for local development only.
+SECRET_KEY = environ.get('OTREE_SECRET_KEY', 'local-development-key')
+ADMIN_USERNAME = 'admin'
+ADMIN_PASSWORD = environ.get('OTREE_ADMIN_PASSWORD')
