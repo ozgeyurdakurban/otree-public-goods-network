@@ -51,6 +51,6 @@ Here are some oTree games.
 """
 
 
-SECRET_KEY = '2895006123409'
+SECRET_KEY = environ.get('OTREE_SECRET_KEY', 'local-development-key')
 
 INSTALLED_APPS = ['otree']
